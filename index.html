@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Branch-and-Bound Explorer | Integer Programming</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Branch-and-Bound Explorer</h1>
+      <p class="sub">Step through how Branch-and-Bound solves an Integer Programming problem</p>
+    </div>
+    <div class="status-pill" id="statusPill">Ready</div>
+  </header>
+
+  <main class="layout">
+    <!-- ============ LEFT COLUMN ============ -->
+    <aside class="sidebar">
+      <section class="card">
+        <div class="card-head">
+          <h2><span class="num">1</span>Problem formulation</h2>
+          <button class="btn ghost small" id="editToggle">Edit</button>
+        </div>
+        <div id="formulationView"></div>
+        <div id="formulationEditor" hidden></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">2</span>LP relaxation</h2>
+        <div id="lpView"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">3</span>Branch-and-bound controls</h2>
+        <div class="field">
+          <label for="strategy">Node selection</label>
+          <select id="strategy">
+            <option value="dfs">Depth-first (LIFO)</option>
+            <option value="best">Best-bound</option>
+            <option value="bfs">Breadth-first (FIFO)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="varRule">Branching variable</label>
+          <select id="varRule">
+            <option value="mostFrac">Most fractional</option>
+            <option value="first">First fractional (lowest index)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="childOrder">Explore first</label>
+          <select id="childOrder">
+            <option value="up">Up branch (x ≥ ⌈v⌉)</option>
+            <option value="down">Down branch (x ≤ ⌊v⌋)</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button id="stepBtn" class="btn primary">Step ▸</button>
+          <button id="playBtn" class="btn">Auto-play</button>
+          <button id="runBtn" class="btn">Solve all</button>
+          <button id="resetBtn" class="btn ghost">Reset</button>
+        </div>
+        <div class="field inline">
+          <label for="speed">Auto-play speed</label>
+          <input type="range" id="speed" min="200" max="2000" step="100" value="900">
+        </div>
+        <p class="hint">Tip: press <kbd>→</kbd> or <kbd>Space</kbd> to step.</p>
+        <div class="counters" id="counters"></div>
+      </section>
+
+      <section class="card" id="resultsCard">
+        <h2><span class="num">5</span>Final results</h2>
+        <div id="resultsView"></div>
+      </section>
+    </aside>
+
+    <!-- ============ RIGHT COLUMN ============ -->
+    <section class="content">
+      <section class="card">
+        <div class="card-head wrap">
+          <h2><span class="num">4</span>Search tree</h2>
+          <div class="legend">
+            <span><i class="sw open"></i>Open (waiting)</span>
+            <span><i class="sw branched"></i>Branched</span>
+            <span><i class="sw integer"></i>Integer solution</span>
+            <span><i class="sw pruned"></i>Pruned (bound)</span>
+            <span><i class="sw infeasible"></i>Infeasible</span>
+            <span><i class="sw optimal"></i>Optimal</span>
+          </div>
+        </div>
+        <div class="tree-wrap" id="treeWrap"><svg id="treeSvg"></svg></div>
+        <p class="hint">Click any node to inspect it. The number in the corner (#k) is the order in which nodes were explored.</p>
+      </section>
+
+      <div class="two-col">
+        <section class="card">
+          <h2>Node inspector</h2>
+          <div id="inspector"></div>
+        </section>
+        <section class="card">
+          <h2>Feasible region (selected node)</h2>
+          <svg id="plotSvg" viewBox="0 0 440 370" role="img" aria-label="Feasible region plot"></svg>
+          <div class="plot-legend">
+            <span><i class="sw region"></i>Original LP region</span>
+            <span><i class="sw subregion"></i>Node subregion</span>
+            <span><i class="dot lp"></i>Node LP optimum</span>
+            <span><i class="dot inc"></i>Incumbent</span>
+            <span><i class="dot ip"></i>Integer points</span>
+          </div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Step log</h2>
+        <ol id="log" class="log"></ol>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    Branch-and-Bound logic and the simplex LP solver are written from scratch in JavaScript (see <code>solver.js</code>).
+  </footer>
+
+  <script src="solver.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
