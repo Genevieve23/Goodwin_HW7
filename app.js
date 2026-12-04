@@ -289,15 +289,15 @@ function renderTree(scroll) {
   const py = n => PAD + n.depth * (NH + GY);
 
   let edges = '', labels = '', boxes = '';
-  const STROKE = { open: 'var(--open)', branched: 'var(--branched)', integer: 'var(--integer)', pruned: 'var(--pruned)', infeasible: 'var(--infeasible)', optimal: 'var(--optimal)', unbounded: '#7c3aed' };
-  const FILL = { open: '#ffffff', branched: '#eff6ff', integer: '#f0fdf4', pruned: '#fffbeb', infeasible: '#fef2f2', optimal: '#fef9c3', unbounded: '#f5f3ff' };
+  const STROKE = { open: 'var(--open)', branched: 'var(--branched)', integer: 'var(--integer)', pruned: 'var(--pruned)', infeasible: 'var(--infeasible)', optimal: 'var(--optimal)', unbounded: '#a78bfa' };
+  const FILL = { open: '#2a2f35', branched: '#1c2a3d', integer: '#16301f', pruned: '#33291a', infeasible: '#3a1f22', optimal: '#3a3416', unbounded: '#2a2340' };
 
   bb.nodes.forEach(n => {
     if (!n.parent) return;
     const x1 = px(n.parent) + NW / 2, y1 = py(n.parent) + NH;
     const x2 = px(n) + NW / 2, y2 = py(n);
     const my = (y1 + y2) / 2;
-    edges += `<path d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}" fill="none" stroke="#94a3b8" stroke-width="1.6"/>`;
+    edges += `<path d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}" fill="none" stroke="#5c6670" stroke-width="1.6"/>`;
     const lx = (x1 + x2) / 2, ly = my + 4;
     labels += `<text class="edge-label" x="${lx}" y="${ly}" text-anchor="middle">${vname(n.branch.var)} ${n.branch.op} ${n.branch.val}</text>`;
   });
@@ -324,10 +324,10 @@ function renderTree(scroll) {
       ${sel ? `<rect x="${x - 5}" y="${y - 5}" width="${NW + 10}" height="${NH + 10}" rx="13" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="5 3"/>` : ''}
       <rect class="box" x="${x}" y="${y}" width="${NW}" height="${NH}" rx="9" fill="${FILL[st]}" stroke="${STROKE[st]}"
         stroke-width="${st === 'optimal' ? 3.5 : 2}" ${st === 'open' ? 'stroke-dasharray="6 4"' : ''}/>
-      <text x="${x + 10}" y="${y + 19}" font-size="13" font-weight="700" fill="#1e293b">Node ${n.id}</text>
-      ${n.order ? `<text x="${x + NW - 10}" y="${y + 19}" font-size="11" text-anchor="end" fill="#64748b">#${n.order}</text>` : ''}
-      <text x="${x + 10}" y="${y + 38}" font-size="13" fill="#1e293b" font-weight="600">${l2}</text>
-      <text x="${x + 10}" y="${y + 55}" font-size="12" fill="#475569">${l3}</text>
+      <text x="${x + 10}" y="${y + 19}" font-size="13" font-weight="700" fill="#e6e9ec">Node ${n.id}</text>
+      ${n.order ? `<text x="${x + NW - 10}" y="${y + 19}" font-size="11" text-anchor="end" fill="#8a939c">#${n.order}</text>` : ''}
+      <text x="${x + 10}" y="${y + 38}" font-size="13" fill="#e6e9ec" font-weight="600">${l2}</text>
+      <text x="${x + 10}" y="${y + 55}" font-size="12" fill="#a3acb5">${l3}</text>
       <text x="${x + 10}" y="${y + 72}" font-size="10.5" font-weight="700" fill="${STROKE[st]}" letter-spacing=".4">${l4}</text>
     </g>`;
   });
@@ -458,16 +458,16 @@ function renderPlot() {
   // grid
   const stepX = Xm > 30 ? Math.ceil(Xm / 15) : 1, stepY = Ym > 30 ? Math.ceil(Ym / 15) : 1;
   for (let i = 0; i <= Xm; i += stepX) {
-    g += `<line x1="${sx(i)}" y1="${sy(0)}" x2="${sx(i)}" y2="${sy(Ym)}" stroke="#eef2f7"/>`;
-    g += `<text x="${sx(i)}" y="${sy(0) + 15}" font-size="11" text-anchor="middle" fill="#64748b">${i}</text>`;
+    g += `<line x1="${sx(i)}" y1="${sy(0)}" x2="${sx(i)}" y2="${sy(Ym)}" stroke="#30353b"/>`;
+    g += `<text x="${sx(i)}" y="${sy(0) + 15}" font-size="11" text-anchor="middle" fill="#8a939c">${i}</text>`;
   }
   for (let j = 0; j <= Ym; j += stepY) {
-    g += `<line x1="${sx(0)}" y1="${sy(j)}" x2="${sx(Xm)}" y2="${sy(j)}" stroke="#eef2f7"/>`;
-    g += `<text x="${sx(0) - 8}" y="${sy(j) + 4}" font-size="11" text-anchor="end" fill="#64748b">${j}</text>`;
+    g += `<line x1="${sx(0)}" y1="${sy(j)}" x2="${sx(Xm)}" y2="${sy(j)}" stroke="#30353b"/>`;
+    g += `<text x="${sx(0) - 8}" y="${sy(j) + 4}" font-size="11" text-anchor="end" fill="#8a939c">${j}</text>`;
   }
   // regions
-  if (feas.length > 2) g += `<polygon points="${pts(feas)}" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1"/>`;
-  if (node && nodeCons.length && subPoly.length > 2) g += `<polygon points="${pts(subPoly)}" fill="#a5b4fc" fill-opacity=".75" stroke="#4f46e5" stroke-width="1.5"/>`;
+  if (feas.length > 2) g += `<polygon points="${pts(feas)}" fill="#263a36" stroke="#3d8f7c" stroke-width="1"/>`;
+  if (node && nodeCons.length && subPoly.length > 2) g += `<polygon points="${pts(subPoly)}" fill="#3d8f7c" fill-opacity=".75" stroke="#5fe0c0" stroke-width="1.5"/>`;
 
   // constraint lines
   base.forEach((k, i) => {
@@ -478,23 +478,23 @@ function renderPlot() {
     if (inBox.length >= 2) {
       inBox.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
       const P = inBox[0], Q = inBox[inBox.length - 1];
-      g += `<line x1="${sx(P[0])}" y1="${sy(P[1])}" x2="${sx(Q[0])}" y2="${sy(Q[1])}" stroke="#475569" stroke-width="1.4"/>`;
+      g += `<line x1="${sx(P[0])}" y1="${sy(P[1])}" x2="${sx(Q[0])}" y2="${sy(Q[1])}" stroke="#a3acb5" stroke-width="1.4"/>`;
       const lbl = P[1] > Q[1] ? P : Q;
-      g += `<text x="${sx(lbl[0]) + 6}" y="${sy(lbl[1]) + 12}" font-size="11" fill="#334155">(${i + 1})</text>`;
+      g += `<text x="${sx(lbl[0]) + 6}" y="${sy(lbl[1]) + 12}" font-size="11" fill="#c4cbd2">(${i + 1})</text>`;
     }
   });
   // branching bound lines
   nodeCons.forEach(k => {
     const j = k.a[0] ? 0 : 1;
-    if (j === 0) g += `<line x1="${sx(k.rhs)}" y1="${sy(0)}" x2="${sx(k.rhs)}" y2="${sy(Ym)}" stroke="#4f46e5" stroke-dasharray="5 4" stroke-width="1.4"/>`;
-    else g += `<line x1="${sx(0)}" y1="${sy(k.rhs)}" x2="${sx(Xm)}" y2="${sy(k.rhs)}" stroke="#4f46e5" stroke-dasharray="5 4" stroke-width="1.4"/>`;
+    if (j === 0) g += `<line x1="${sx(k.rhs)}" y1="${sy(0)}" x2="${sx(k.rhs)}" y2="${sy(Ym)}" stroke="#5fe0c0" stroke-dasharray="5 4" stroke-width="1.4"/>`;
+    else g += `<line x1="${sx(0)}" y1="${sy(k.rhs)}" x2="${sx(Xm)}" y2="${sy(k.rhs)}" stroke="#5fe0c0" stroke-dasharray="5 4" stroke-width="1.4"/>`;
   });
 
   // integer lattice points
   if (Xm <= 40 && Ym <= 40) {
     for (let i = 0; i <= Xm; i++) for (let j = 0; j <= Ym; j++) {
       const ok = satisfies([i, j], base);
-      g += `<circle cx="${sx(i)}" cy="${sy(j)}" r="${ok ? 2.8 : 1.6}" fill="${ok ? '#334155' : '#cbd5e1'}"/>`;
+      g += `<circle cx="${sx(i)}" cy="${sy(j)}" r="${ok ? 2.8 : 1.6}" fill="${ok ? '#c4cbd2' : '#454c54'}"/>`;
     }
   }
 
@@ -508,29 +508,29 @@ function renderPlot() {
     if (inBox.length >= 2) {
       inBox.sort((p, q) => p[0] - q[0]);
       const P = inBox[0], Q = inBox[inBox.length - 1];
-      g += `<line x1="${sx(P[0])}" y1="${sy(P[1])}" x2="${sx(Q[0])}" y2="${sy(Q[1])}" stroke="#dc2626" stroke-dasharray="3 4" stroke-width="1.2" opacity=".7"/>`;
+      g += `<line x1="${sx(P[0])}" y1="${sy(P[1])}" x2="${sx(Q[0])}" y2="${sy(Q[1])}" stroke="#f87171" stroke-dasharray="3 4" stroke-width="1.2" opacity=".7"/>`;
     }
   }
 
   // incumbent
   if (bb.incumbent) {
     const [ix, iy] = bb.incumbent.lp.x;
-    g += `<circle cx="${sx(ix)}" cy="${sy(iy)}" r="8" fill="none" stroke="#16a34a" stroke-width="3"/>`;
-    g += `<circle cx="${sx(ix)}" cy="${sy(iy)}" r="4" fill="#16a34a"/>`;
+    g += `<circle cx="${sx(ix)}" cy="${sy(iy)}" r="8" fill="none" stroke="#4ade80" stroke-width="3"/>`;
+    g += `<circle cx="${sx(ix)}" cy="${sy(iy)}" r="4" fill="#4ade80"/>`;
   }
   if (lpPt) {
-    g += `<circle cx="${sx(lpPt[0])}" cy="${sy(lpPt[1])}" r="5.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>`;
-    g += `<text x="${sx(lpPt[0]) + 9}" y="${sy(lpPt[1]) - 8}" font-size="12" font-weight="700" fill="#991b1b">${point(lpPt)}</text>`;
+    g += `<circle cx="${sx(lpPt[0])}" cy="${sy(lpPt[1])}" r="5.5" fill="#f87171" stroke="#1a1d21" stroke-width="1.5"/>`;
+    g += `<text x="${sx(lpPt[0]) + 9}" y="${sy(lpPt[1]) - 8}" font-size="12" font-weight="700" fill="#fca5a5">${point(lpPt)}</text>`;
   }
 
   // axes
-  g += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(Xm)}" y2="${sy(0)}" stroke="#1e293b" stroke-width="1.4"/>`;
-  g += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(0)}" y2="${sy(Ym)}" stroke="#1e293b" stroke-width="1.4"/>`;
-  g += `<text x="${sx(Xm)}" y="${H - 6}" font-size="13" text-anchor="end" font-family="Georgia" fill="#1e293b">x₁</text>`;
-  g += `<text x="12" y="${sy(Ym) + 4}" font-size="13" font-family="Georgia" fill="#1e293b">x₂</text>`;
+  g += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(Xm)}" y2="${sy(0)}" stroke="#e6e9ec" stroke-width="1.4"/>`;
+  g += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(0)}" y2="${sy(Ym)}" stroke="#e6e9ec" stroke-width="1.4"/>`;
+  g += `<text x="${sx(Xm)}" y="${H - 6}" font-size="13" text-anchor="end" font-family="Georgia" fill="#e6e9ec">x₁</text>`;
+  g += `<text x="12" y="${sy(Ym) + 4}" font-size="13" font-family="Georgia" fill="#e6e9ec">x₂</text>`;
   if (node && node.status === 'infeasible') {
-    g += `<rect x="${W / 2 - 100}" y="${m.t + 6}" width="240" height="26" rx="6" fill="#fef2f2" stroke="#fca5a5"/>`;
-    g += `<text x="${W / 2 + 20}" y="${m.t + 23}" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="700">Node ${node.id}: subregion is empty</text>`;
+    g += `<rect x="${W / 2 - 100}" y="${m.t + 6}" width="240" height="26" rx="6" fill="#3a1f22" stroke="#7f1d1d"/>`;
+    g += `<text x="${W / 2 + 20}" y="${m.t + 23}" font-size="13" text-anchor="middle" fill="#f87171" font-weight="700">Node ${node.id}: subregion is empty</text>`;
   }
   svg.innerHTML = g;
 }

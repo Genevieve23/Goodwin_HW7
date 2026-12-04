@@ -28,12 +28,7 @@
       </section>
 
       <section class="card">
-        <h2><span class="num">2</span>LP relaxation</h2>
-        <div id="lpView"></div>
-      </section>
-
-      <section class="card">
-        <h2><span class="num">3</span>Branch-and-bound controls</h2>
+        <h2><span class="num">▶</span>Branch-and-bound controls</h2>
         <div class="field">
           <label for="strategy">Node selection</label>
           <select id="strategy">
@@ -69,11 +64,11 @@
         <p class="hint">Tip: press <kbd>→</kbd> or <kbd>Space</kbd> to step.</p>
         <div class="counters" id="counters"></div>
       </section>
-
-      <section class="card" id="resultsCard">
-        <h2><span class="num">5</span>Final results</h2>
-        <div id="resultsView"></div>
+      <section class="card">
+        <h2><span class="num">2</span>LP relaxation</h2>
+        <div id="lpView"></div>
       </section>
+
     </aside>
 
     <!-- ============ RIGHT COLUMN ============ -->
@@ -111,12 +106,19 @@
           </div>
         </section>
       </div>
+    </section>
 
-      <section class="card">
+    <!-- ============ RIGHT COLUMN ============ -->
+    <aside class="rightbar">
+      <section class="card" id="resultsCard">
+        <h2><span class="num">5</span>Final results</h2>
+        <div id="resultsView"></div>
+      </section>
+      <section class="card log-card">
         <h2>Step log</h2>
         <ol id="log" class="log"></ol>
       </section>
-    </section>
+    </aside>
   </main>
 
   <footer>
